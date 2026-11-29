@@ -2,21 +2,113 @@
   --primary-bg-color:#E4FFE1;
   --secondary-bg-color: #6A8D73;
   --primary-color: #4D7EA8;
+  --text-color:#050505;
+
 }
-#main{
-  color:var(--primary-color);
+#mainTitle{
+  color:#E4FFE1;
 }
 body{
+  margin:0px;
   background: var(--primary-bg-color);
 }
 nav{
   background: var(--secondary-bg-color);
-  padding: 10px;
+  padding:5px;
   display: flex;
   align-items: center;
 }
 nav a{
+  color:black;
   text-decoration: none;
   padding: 10px;
-
 }
+nav a:hover {
+  color: white;
+}
+.navLinks{
+  list-style: none;
+  display:flex;
+  gap:10px;
+  margin-left:auto;
+}
+#about{
+  color:#14281D;
+  font-size: 20px;
+  background-color:#B3D2B2;
+  margin-top:5px;
+  padding:15px;
+}
+#course{
+  display: grid;
+  grid-template-columns:2fr 2fr;
+  gap:2rem;
+  padding: 10px;
+}
+.content{
+  background-color:var(--secondary-bg-color);
+  padding:10px;
+  border-radius: 10px;
+}
+
+.side{
+  background-color:var(--primary-color);
+  border-radius: 10px;
+  padding: 10px;
+  margin-right:10px;
+  margin-top: 10px;
+}
+.deadlines h3{
+  color:#0B3142;
+}
+.notice h3{
+  color:#0B3142;
+}
+.layout{
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  align-items: start;
+}
+.content:hover { 
+  transform: translateY(-5px); transition: 0.4s ease; 
+}
+figure img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+#footer{
+  background-color: var(--secondary-bg-color);
+  color: #ffffff;
+  text-align: center;
+  padding: 1px;
+  margin-top: 10px;
+}
+/* Tablet Breakpoint */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    margin: 0 10px;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 600px) {
+  nav,
+  .navLinks {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 100;
+    gap:2px;
+  }
+    #course { grid-template-columns: 1fr;
+  }
+}
+  
