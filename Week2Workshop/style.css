@@ -50,7 +50,12 @@ nav a:hover {
   padding:10px;
   border-radius: 10px;
 }
-
+.ClassSummaries{
+  padding-left: 15px;
+}
+.ClassSummaries p{
+  font-size: 1.5rem;
+}
 .side{
   background-color:var(--primary-color);
   border-radius: 10px;

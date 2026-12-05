@@ -1,3 +1,56 @@
+<?php	$featuredCourses = [
+    [
+        "title" => "CyberShield Lab (Cybersecurity & Digital Defense)",
+        "description" => "Covers network security, encryption basics, how phishing and SQL injection attacks work, and Linux command-line fundamentals.",
+        "image" => "assets/cybersecurity.jpg",
+        "alt" => "CyberShield",
+        "figcaption" => "Learn Cybersecurity & Digital Defense.",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+    [
+        "title" => "AlgoVisual (Data Structures & Algorithms)",
+        "description" => "Breaks down abstract computer science theory—like sorting algorithms, binary search trees, recursion, and Big-O notation—using visual step-by-step traces.",
+        "image" => "assets/datastructure.jpg",
+        "alt" => "Data Structures",
+        "figcaption" => "Learn Data Structures & Algorithms.",
+        "category" => [
+            "Level" => "Intermediate",
+            "Length" => "8 weeks"
+        ]
+    ],
+    [
+        "title" => "AI & Data Atlas (Artificial Intelligence & Machine Learning)",
+        "description" => "Explains how neural networks, large language models, and training datasets work in plain language, paired with AI ethics discussions.",
+        "image" => "assets/ai.jpg",
+        "alt" => "AI & Data",
+        "figcaption" => "Learn Artificial Intelligence & Machine Learning.",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "5 weeks"
+        ]
+    ],
+    [
+        "title" => "Systems & NetHub (Operating Systems, Hardware & Networking)",
+        "description" => "Focuses on how computers actually work under the hood—CPU architecture, memory management, Git version control, and internet protocols.",
+        "image" => "assets/nethub.jpg",
+        "alt" => "Systems & NetHub",
+        "figcaption" => "Learn Operating Systems, Hardware & Networking.",
+        "category" => [
+            "Level" => "Advanced",
+            "Length" => "1 week"
+        ]
+    ]
+];
+$beginnerCourses = array_filter($featuredCourses,fn($course) => $course["category"]["Level"] === "Beginner");
+
+$courseSummaries = array_map(fn($course) => $course["title"] . " (" . $course["category"]["Length"] . ")",$featuredCourses);
+
+$totalWeeks = array_reduce($featuredCourses,fn($total, $course) => $total + (int) $course["category"]["Length"],0);
+
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -25,42 +78,45 @@
 <main>
 	<div class="layout">
 		<section id="course">
-			<article class="content">
-				<h3> CyberShield Lab (Cybersecurity & Digital Defense)</h3>
-				<p>Covers network security, encryption basics, how phishing and SQL injection attacks work, and Linux command-line fundamentals.</p>
-			  	<figure>
-  				<img src="assets/cybersecurity.jpg" alt="CyberShield" style="width:100%">
-  				<figcaption>Learn Cybersecurity & Digital Defense.</figcaption>
-					</figure>
-			</article>
-			<article class="content">
-				<h3>AlgoVisual (Data Structures & Algorithms)</h3>
-				<p>Breaks down abstract computer science theory—like sorting algorithms, binary search trees, recursion, and Big-O notation—using visual step-by-step traces.</p>
-				<figure>
-  				<img src="assets/datastructure.jpg" alt="Data Structures" style="width:100%">
-  				<figcaption>Learn Data Structures & Algorithms.</figcaption>
-				</figure>
-			</article>
-			<article class="content">
-				<h3>AI & Data Atlas (Artificial Intelligence & Machine Learning):
-				</h3>
-				<p>Explains how neural networks, large language models, and training datasets work in plain language, paired with AI ethics discussions.</p>
-				<figure>
-		  <img src="assets/ai.jpg" alt="AI & Data" style="width:100%">
-		  <figcaption>Learn Artificial Intelligence & Machine Learning.</figcaption>
-		</figure>
-			</article>
-			<article class="content">
-				<h3>Systems & NetHub (Operating Systems, Hardware & Networking): 
-				</h3>
-				<p>Focuses on how computers actually work under the hood—CPU architecture, memory management, Git version control, and internet protocols.</p>
-				<figure>
-		  <img src="assets/nethub.jpg" alt="Systems & NetHub" style="width:100%">
-		  <figcaption>Learn Operating Systems,Hardware & Networking.</figcaption>
-		</figure>
-			</article>
+	<?php foreach ($featuredCourses as $course): ?>
+					<article class="content">
+						<h3><?= $course["title"] ?></h3>
+						<p>
+							<strong>Level:</strong> <?= $course["category"]["Level"] ?> | 
+							<strong>Duration:</strong> <?= $course["category"]["Length"]?>
+						</p>
+						<p><?= $course["description"]?></p>
+						<figure>
+							<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" style="width:100%"></figure>
+							<figcaption><?= $course["figcaption"] ?></figcaption>
+						</figure>
+					</article>
+	<?php  endforeach; ?>			
 	</section>
+	<div class="ClassSummaries">
+		<h2>Course Summary</h2>
+		<ul>
+			<?php foreach($courseSummaries as $course): ?>
+			<li><?=$course?></li>
+		<?php endforeach; ?>
+		</ul>
+	<p><?= "Total study time: " . $totalWeeks . " weeks"?></p>
+	</div>
 <aside class="side">
+	<div class="BeginnerClass">
+		<h2>Beginner Courses</h2>
+		<?php foreach ($beginnerCourses as $course): ?>
+				<h3><?= $course["title"] ?></h3>
+						<p>
+							<strong>Level:</strong> <?= $course["category"]["Level"] ?> | 
+							<strong>Duration:</strong> <?= $course["category"]["Length"]?>
+						</p>
+						<p><?= $course["description"]?></p>
+						<figure>
+							<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" style="width:100%"></figure>
+							<figcaption><?= $course["figcaption"] ?></figcaption>
+		<?php  endforeach; ?>	
+	</div>
 	<div class="deadlines">
 		<h3>Upcoming Deadlines</h3>
 		<ul>
