@@ -1,4 +1,6 @@
-<?php	$featuredCourses = [
+<?php	
+  require_once 'functions.php';
+$featuredCourses = [
     [
         "title" => "CyberShield Lab (Cybersecurity & Digital Defense)",
         "description" => "Covers network security, encryption basics, how phishing and SQL injection attacks work, and Linux command-line fundamentals.",
@@ -44,12 +46,9 @@
         ]
     ]
 ];
-$beginnerCourses = array_filter($featuredCourses,fn($course) => $course["category"]["Level"] === "Beginner");
-
-$courseSummaries = array_map(fn($course) => $course["title"] . " (" . $course["category"]["Length"] . ")",$featuredCourses);
-
-$totalWeeks = array_reduce($featuredCourses,fn($total, $course) => $total + (int) $course["category"]["Length"],0);
-
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks = getTotalWeeks($featuredCourses);
 ?>
 <!DOCTYPE html>
 <html>
