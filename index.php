@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/session_config.php';
 require __DIR__ . '/connect.php';
 
 $search  = trim($_GET['q'] ?? '');
@@ -83,6 +84,12 @@ $deadlines = $pdo->query(
                 <li><a href="#multimedia">Lectures</a></li>
                 <li><a href="#footer">Contact</a></li>
                 <li><a href="add.php">Add Course</a></li>
+                <?php if (isset($_SESSION['user_id'])): ?>
+                    <li><a href="logout.php">Logout</a></li>
+                <?php else: ?>
+                    <li><a href="login.php">Login</a></li>
+                    <li><a href="register.php">Register</a></li>
+                <?php endif; ?>
             </ul>
         </nav>
         <h2 id="about">
@@ -94,47 +101,49 @@ $deadlines = $pdo->query(
 
     <main>
         <div class="layout">
-            <section id="course">
-                <form class="search-form" method="get" action="index.php">
-                    <input type="search" name="q" placeholder="Search courses" value="<?= htmlspecialchars($search) ?>">
-                    <select name="filter">
-                        <option value="">All Levels</option>
-                        <?php foreach ($levels as $lvl): ?>
-                            <option value="<?= (int) $lvl['level_id'] ?>" <?= $filter === (string) $lvl['level_id'] ? 'selected' : '' ?>>
-                                <?= htmlspecialchars($lvl['level_name']) ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <button type="submit">Search</button>
-                    <a href="index.php">Reset</a>
-                </form>
+            <div class="course-column">
+                <section id="course">
+                    <form class="search-form" method="get" action="index.php">
+                        <input type="search" name="q" placeholder="Search courses" value="<?= htmlspecialchars($search) ?>">
+                        <select name="filter">
+                            <option value="">All Levels</option>
+                            <?php foreach ($levels as $lvl): ?>
+                                <option value="<?= (int) $lvl['level_id'] ?>" <?= $filter === (string) $lvl['level_id'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($lvl['level_name']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit">Search</button>
+                        <a href="index.php">Reset</a>
+                    </form>
 
-                <?php if (!$rows): ?>
-                    <p>No records found.</p>
-                <?php endif; ?>
+                    <?php if (!$rows): ?>
+                        <p>No records found.</p>
+                    <?php endif; ?>
 
-                <?php foreach ($rows as $row): ?>
-                    <article class="content">
-                        <h3><?= htmlspecialchars($row['title']) ?></h3>
-                        <p>
-                            <strong>Level:</strong> <?= htmlspecialchars($row['level_name'] ?? 'Unassigned') ?> |
-                            <strong>Duration:</strong> <?= (int) $row['duration_weeks'] ?> weeks
-                        </p>
-                        <p><?= htmlspecialchars($row['description'] ?? '') ?></p>
+                    <?php foreach ($rows as $row): ?>
+                        <article class="content">
+                            <h3><?= htmlspecialchars($row['title']) ?></h3>
+                            <p>
+                                <strong>Level:</strong> <?= htmlspecialchars($row['level_name'] ?? 'Unassigned') ?> |
+                                <strong>Duration:</strong> <?= (int) $row['duration_weeks'] ?> weeks
+                            </p>
+                            <p><?= htmlspecialchars($row['description'] ?? '') ?></p>
 
-                        <?php if (!empty($row['course_image'])): ?>
-                            <figure>
-                                <img src="uploads/<?= rawurlencode($row['course_image']) ?>" alt="<?= htmlspecialchars($row['title']) ?>" style="width:100%">
-                                <figcaption><?= htmlspecialchars($row['title']) ?></figcaption>
-                            </figure>
-                        <?php endif; ?>
+                            <?php if (!empty($row['course_image'])): ?>
+                                <figure>
+                                    <img src="uploads/<?= rawurlencode($row['course_image']) ?>" alt="<?= htmlspecialchars($row['title']) ?>">
+                                    <figcaption><?= htmlspecialchars($row['title']) ?></figcaption>
+                                </figure>
+                            <?php endif; ?>
 
-                        <div class="card-actions">
-                            <a href="edit.php?id=<?= (int) $row['course_id'] ?>">Edit</a>
-                            <a href="delete.php?id=<?= (int) $row['course_id'] ?>">Delete</a>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
+                            <div class="card-actions">
+                                <a href="edit.php?id=<?= (int) $row['course_id'] ?>">Edit</a>
+                                <a href="delete.php?id=<?= (int) $row['course_id'] ?>">Delete</a>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </section>
 
                 <nav class="pagination" aria-label="Pagination">
                     <?php for ($i = 1; $i <= $totalPages; $i++): ?>
@@ -151,19 +160,19 @@ $deadlines = $pdo->query(
                         <a href="<?= htmlspecialchars($url) ?>"<?= $i === $page ? ' aria-current="page"' : '' ?>><?= $i ?></a>
                     <?php endfor; ?>
                 </nav>
-            </section>
 
-            <div class="ClassSummaries">
-                <h2>Course Summary</h2>
-                <ul>
-                    <?php foreach ($allCourses as $c): ?>
-                        <li>
-                            <?= htmlspecialchars($c['title']) ?>
-                            (<?= htmlspecialchars($c['level_name'] ?? 'Unassigned') ?> — <?= (int) $c['duration_weeks'] ?> weeks)
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-                <p>Total study time: <?= $totalWeeks ?> weeks</p>
+                <div class="ClassSummaries">
+                    <h2>Course Summary</h2>
+                    <ul>
+                        <?php foreach ($allCourses as $c): ?>
+                            <li>
+                                <?= htmlspecialchars($c['title']) ?>
+                                (<?= htmlspecialchars($c['level_name'] ?? 'Unassigned') ?> — <?= (int) $c['duration_weeks'] ?> weeks)
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <p>Total study time: <?= $totalWeeks ?> weeks</p>
+                </div>
             </div>
 
             <aside class="side">
@@ -181,7 +190,7 @@ $deadlines = $pdo->query(
                         <p><?= htmlspecialchars($course['description'] ?? '') ?></p>
                         <?php if (!empty($course['course_image'])): ?>
                             <figure>
-                                <img src="uploads/<?= rawurlencode($course['course_image']) ?>" alt="<?= htmlspecialchars($course['title']) ?>" style="width:100%">
+                                <img src="uploads/<?= rawurlencode($course['course_image']) ?>" alt="<?= htmlspecialchars($course['title']) ?>">
                                 <figcaption><?= htmlspecialchars($course['title']) ?></figcaption>
                             </figure>
                         <?php endif; ?>

@@ -77,6 +77,16 @@ nav a:hover {
 .content:hover { 
   transform: translateY(-5px); transition: 0.4s ease; 
 }
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: transparent;
+}
+.pagination a:hover{
+  color:blue;
+}
 figure img {
   width: 100%;
   max-width: 100%;
@@ -116,4 +126,26 @@ figure img {
     #course { grid-template-columns: 1fr;
   }
 }
-  
+.auth-layout {
+  grid-template-columns: 1fr;
+  padding: 20px;
+}
+
+.auth-card {
+  max-width: 400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.auth-error {
+  color: #721c24;
+  background: #f8d7da;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
